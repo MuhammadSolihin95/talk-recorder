@@ -1,0 +1,119 @@
+/* Colours live here, so you can change them in one place */
+:root {
+  --background: #f4f5f7;
+  --card: #ffffff;
+  --text: #1d2433;
+  --soft-text: #596275;
+  --line: #d5d9e2;
+  --red: #c62f3b;
+}
+
+/* Padding counts as part of an element's width */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Keep the page in the middle and not too wide */
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  margin-top: 32px;
+  font-size: 1.2rem;
+}
+
+/* The white boxes: the recorder and each recording */
+.recorder,
+#list li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.recorder {
+  text-align: center;
+}
+
+#timer {
+  margin-bottom: 12px;
+  font-size: 2rem;
+  font-weight: 600;
+  /* All digits get the same width, so the timer does not wobble */
+  font-variant-numeric: tabular-nums;
+}
+
+#message {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+}
+
+.note,
+#emptyText {
+  color: var(--soft-text);
+}
+
+/* 44px tall is easy to tap with a thumb */
+button,
+.download {
+  display: inline-block;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#recordButton {
+  min-width: 160px;
+  border-color: var(--red);
+  background: var(--red);
+  color: white;
+  font-weight: 600;
+}
+
+/* script.js adds the "recording" class while the microphone is on */
+#recordButton.recording {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#list li {
+  margin-bottom: 12px;
+}
+
+#list audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}

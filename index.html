@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit the screen on a phone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk Recorder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Talk Recorder</h1>
+    <p>Record yourself speaking for up to <span id="limit"></span>, then listen back.</p>
+
+    <!-- The recorder: timer, button and a line for messages -->
+    <section class="recorder">
+      <div id="timer"></div>
+      <button id="recordButton">Record</button>
+      <p id="message" role="status"></p>
+    </section>
+
+    <!-- script.js adds each recording to this list -->
+    <h2>Recordings (<span id="count">0</span> of 10)</h2>
+    <p id="emptyText">No recordings yet.</p>
+    <ul id="list"></ul>
+    <p class="note">Recordings disappear when you close or reload this page. Download the ones you want to keep.</p>
+  </main>
+
+  <!-- Loaded last, so the page above exists before the code runs -->
+  <script src="script.js"></script>
+</body>
+</html>
